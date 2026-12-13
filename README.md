@@ -117,7 +117,8 @@ index.qmd              strona indeksowa
 slides/00..06-*.qmd    siedem wykładów — zwykłe, edytowalne pliki Quarto
 assets/theme/          wspólny motyw SCSS + arkusz strony indeksowej
 assets/img/            ilustracje (patrz THIRD_PARTY_NOTICES.md)
-assets/vendor/         bootstrap-icons (MIT) i lokalne obejście błędu Quarto
+assets/vendor/         bootstrap-icons (MIT), przeglądarka model-viewer (Apache-2.0), obejście błędu Quarto
+modele/               modele 3D zestawów: galeria index.qmd, strony wariant-NN.html, glb/, plakaty/
 notes/                 materiały prowadzącego — tylko lokalnie, poza repozytorium (.gitignore)
 scripts/               instalacja, generowanie wykresów, manifest, testy, serwer podglądu
 provenance/            mapa pochodzenia slajdów, inwentarz źródeł, wyniki obliczeń
@@ -178,6 +179,35 @@ Kurs pracuje na dwóch potwierdzonych płytkach:
 Płytki nie są zamienne: różni je architektura rdzenia, numeracja wyprowadzeń i sposób
 komunikacji z komputerem. Stamp-C3U to **nie** Stamp-C3 — różnice opisuje wykład 02.
 
+## Modele 3D zestawów
+
+`modele/` zawiera modele 18 zestawów projektowych do obracania myszą w przeglądarce
+(`https://moondec.github.io/iot_lectures/modele/`). Strony, pliki GLB i plakaty nie są
+pisane ręcznie: tworzy je `foremka/www.py` w prywatnym repozytorium wariantów
+(`iot-marekurbaniak/warianty-prowadzacy`) z eksportów programu Foremka CAD. Odświeżanie:
+
+```bash
+# w repozytorium wariantów: eksporty 3MF z Foremki w foremka/eksport/, potem
+python foremka/www.py foremka/eksport <ścieżka do iot_lectures>
+# tutaj, w WSL (Chromium w kontenerze hermes nie ma WebGL):
+export QUARTO_CHROMIUM=~/.hermes/tools/playwright/chromium-1234/chrome-linux64/chrome
+uv run --with playwright python scripts/model-shots.py . modele/plakaty
+quarto render modele/index.qmd && quarto render index.qmd   # albo pełne quarto render
+uv run --with playwright python scripts/test-models.py docs
+```
+
+Przeglądarka jest przypięta i leży lokalnie w `assets/vendor/model-viewer/`
+(model-viewer 4.4.0 i `meshopt_decoder.js` — klasyczny build UMD `meshopt_decoder.cjs` z meshoptimizer 1.3.0); strony nie pobierają
+niczego z innych serwerów. Sumy SHA-256:
+
+```
+18b2e711035aa4705ee281530a55dc2338ff05eed3d70ae16d54105282a75ed5  model-viewer.min.js
+fabafaaa29cbb1cfa367f20e896d7f6e95b86e575e2ea86ddb6f8cca1a87152d  meshopt_decoder.js
+```
+
+Model osadzony w Moodle: `<iframe>` z adresem strony wariantu (fragment w README
+`foremka/` repozytorium wariantów).
+
 ## Publikacja
 
 * GitHub Pages serwuje katalog `docs/` gałęzi `main` — kurs jest pod adresem
@@ -197,5 +227,6 @@ Przed publikacją warto przejrzeć `THIRD_PARTY_NOTICES.md` — sekcja o ilustra
 
 Tekst slajdów i wykresy własne: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pl)
 (plik `LICENSE`).
-Ilustracje Arduino: CC BY-SA 4.0. Bootstrap Icons: MIT.
+Ilustracje Arduino: CC BY-SA 4.0. Bootstrap Icons: MIT. Modele 3D (`modele/`): CC BY 4.0;
+przeglądarka model-viewer: Apache-2.0.
 Pełny wykaz: `THIRD_PARTY_NOTICES.md`.

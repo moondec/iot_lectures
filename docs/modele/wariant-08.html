@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wariant 08 — Inteligentny kosz · Modele 3D · Budowa systemów IoT</title>
+<link rel="icon" href="data:,">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #eef0f2;
+  font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d2733; }
+model-viewer { position: fixed; inset: 0; width: 100%; height: 100%; background: #eef0f2;
+  --poster-color: #eef0f2; }
+#plakat { display: block; width: 100%; height: 100%; object-fit: contain; }
+header { position: fixed; top: 0; left: 0; right: 0; padding: 10px 14px; display: flex; gap: 10px;
+  flex-wrap: wrap; align-items: flex-start; justify-content: space-between; pointer-events: none; }
+h1 { margin: 0; font-size: 1.15rem; }
+.poziom, .wskazowka { margin: 2px 0 0; font-size: .85rem; color: #4a5866; }
+nav { display: flex; gap: 8px; flex-wrap: wrap; pointer-events: auto; }
+nav a, nav button { font: inherit; font-size: .85rem; padding: 5px 10px; border: 1px solid #b8c2cc;
+  border-radius: 6px; background: #fff; color: #1d4f91; text-decoration: none; cursor: pointer; }
+#blad { position: fixed; z-index: 2; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: max-content; max-width: 90vw;  /* left: 50% alone would cap the width at half the frame */
+  margin: 0; padding: 12px 16px; background: #fff3f3; border: 1px solid #d22b2b; border-radius: 8px; }
+footer { position: fixed; left: 0; right: 0; bottom: 0; padding: 6px 14px; font-size: .72rem;
+  color: #4a5866; background: rgba(238, 240, 242, .85); }
+footer a { color: #1d4f91; }
+footer summary { display: none; cursor: pointer; }
+/* around the model only the title, the buttons and one footer line that opens the attribution */
+@media (max-width: 600px), (max-height: 500px) {
+  header { padding: 6px 10px; gap: 6px; }
+  h1 { font-size: .95rem; }
+  .poziom, .wskazowka { display: none; }
+  nav a, nav button { padding: 3px 8px; }
+  footer { padding: 3px 10px; }
+  footer summary { display: list-item; }
+}
+</style>
+</head>
+<body>
+<model-viewer src="glb/wariant-08.glb" poster="plakaty/wariant-08.jpg" alt="Model 3D zestawu: wariant 08 — Inteligentny kosz"
+  camera-controls touch-action="pan-y" shadow-intensity="1" shadow-softness="0.8"
+  environment-image="legacy" tone-mapping="neutral" exposure="1" field-of-view="25deg"
+  interaction-prompt="none" camera-target="0.1106m 0.04036m -0.03545m" camera-orbit="30deg 55deg 0.5984m">
+  <img id="plakat" slot="poster" src="plakaty/wariant-08.jpg" alt="Wariant 08 — Inteligentny kosz: obraz modelu">
+</model-viewer>
+<header>
+  <div>
+    <h1>Wariant 08 — Inteligentny kosz</h1>
+    <p class="poziom">poziom: średni</p>
+    <p class="wskazowka">Przeciągnij myszą, aby obrócić · kółko przybliża · prawy przycisk przesuwa · na telefonie: palcem</p>
+  </div>
+  <nav><button id="pelny" type="button">Pełny ekran</button><a id="wszystkie" href="./">← Wszystkie modele</a></nav>
+</header>
+<p id="blad" hidden>Nie udało się wczytać modelu. Spróbuj odświeżyć stronę albo otwórz ją w innej przeglądarce.</p>
+<footer><details id="zrodla" open><summary>Autor, licencja i źródła</summary>Modele 3D: Marek Urbaniak, UPP · zbudowane w programie <a target="_blank" rel="noopener" href="https://foremkacad.pl">Foremka CAD</a> (foremkacad.pl) z pomocą <a target="_blank" rel="noopener" href="https://claude.com/product/claude-code">Claude Code (Anthropic)</a> · przeglądarka <a target="_blank" rel="noopener" href="https://github.com/google/model-viewer">model-viewer (Google, Apache-2.0)</a> · licencja <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/deed.pl">CC BY 4.0</a> · nazwy i oznaczenia producentów (Arduino, DFRobot i inni) należą do ich właścicieli; modele są przybliżeniem w rzeczywistych wymiarach. · <a target="_blank" rel="noopener" href="https://github.com/moondec/iot_lectures/blob/main/THIRD_PARTY_NOTICES.md">licencje składników</a></details></footer>
+<script type="module">
+const mv = document.querySelector('model-viewer');
+const blad = document.getElementById('blad');
+const pokaz = () => { blad.hidden = false; };
+mv.addEventListener('error', pokaz);
+// in a course-page frame a vertical swipe must still scroll the page; on its own page every drag turns the model
+const osadzona = window.self !== window.top;
+mv.setAttribute('touch-action', osadzona ? 'pan-y' : 'none');
+if (osadzona) {
+  document.getElementById('wszystkie').target = '_blank';  // not inside the small frame
+  // the wheel and swipes the model does not use go on to the course page; Ctrl + wheel still zooms
+  document.documentElement.style.overscrollBehavior = document.body.style.overscrollBehavior = 'auto';
+  mv.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) e.stopPropagation(); }, {capture: true});
+  const w = document.querySelector('.wskazowka'); w.textContent = w.textContent.replace('kółko', 'Ctrl + kółko');
+}
+// folded in a small frame, open in a large one, where the hidden summary could not reopen a folded footer
+const zwarta = matchMedia('(max-width: 600px), (max-height: 500px)');
+const zrodla = document.getElementById('zrodla');
+const ustawZrodla = () => { zrodla.open = !zwarta.matches; };
+ustawZrodla(); zwarta.addEventListener('change', ustawZrodla);
+const pelny = document.getElementById('pelny');
+if (!document.fullscreenEnabled) pelny.hidden = true;
+pelny.addEventListener('click', () => {
+  if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+});
+
+// camera-orbit fits the box into a 16:9 frame; a phone held upright or a short course-page frame is narrower,
+// so the distance is fitted again to the real frame and field of view (the corner test of kamera() in www.py)
+function dopasuj() {
+  if (!mv.clientWidth || !mv.clientHeight) return;  // a hidden frame has no size
+  const d = mv.getDimensions(), o = mv.getCameraOrbit();
+  const tanV = 0.9 * Math.tan(mv.getFieldOfView() * Math.PI / 360);
+  const tanH = tanV * mv.clientWidth / mv.clientHeight;
+  const st = Math.sin(o.theta), ct = Math.cos(o.theta), sp = Math.sin(o.phi), cp = Math.cos(o.phi);
+  let r = 0;
+  for (const x of [-d.x / 2, d.x / 2]) for (const y of [-d.y / 2, d.y / 2]) for (const z of [-d.z / 2, d.z / 2]) {
+    const toward = x * sp * st + y * cp + z * sp * ct;
+    const up = -x * cp * st + y * sp - z * cp * ct;
+    const right = x * ct - z * st;
+    r = Math.max(r, toward + Math.abs(up) / tanV, toward + Math.abs(right) / tanH);
+  }
+  mv.cameraOrbit = `${o.theta}rad ${o.phi}rad ${r}m`;
+}
+mv.addEventListener('load', dopasuj);
+new ResizeObserver(() => { if (mv.loaded) requestAnimationFrame(dopasuj); }).observe(mv);
+
+// three.js in model-viewer needs WebGL 2; the probe context is released at once
+const gl = document.createElement('canvas').getContext('webgl2');
+gl?.getExtension('WEBGL_lose_context')?.loseContext();
+if (!gl) {
+  blad.textContent = 'Ta przeglądarka nie wyświetla grafiki 3D (WebGL jest wyłączony), więc widać tylko obraz modelu.';
+  pokaz();
+} else {
+  // model-viewer reads the decoder location when it starts and loads the file with a classic <script>, so this
+  // is the UMD build (meshopt_decoder.cjs) renamed .js; without it a gltfpack -cc model does not load
+  self.ModelViewerElement = { meshoptDecoderLocation: new URL('../assets/vendor/model-viewer/meshopt_decoder.js', location.href).href };
+  import('../assets/vendor/model-viewer/model-viewer.min.js').then(() => {}, pokaz);
+}
+</script>
+</body>
+</html>

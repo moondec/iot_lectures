@@ -1,0 +1,48 @@
+---
+title: "Modele 3D zestawów"
+format:
+  html:
+    theme: cosmo
+    toc: false
+    css: ../assets/theme/index.css
+---
+
+Każdy z 18 wariantów projektu ma swój zestaw: płytkę Arduino Nano ESP32 na płytce stykowej,
+moduły czujników i elementy wykonawcze połączone przewodami. Modele pokazują te zestawy
+w rzeczywistych wymiarach. Kliknij kafelek, a potem przeciągnij model myszą (na telefonie palcem),
+aby go obrócić; kółko myszy przybliża.
+
+```{=html}
+<style>
+.modele-siatka { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;
+  margin: 1.5rem 0; }
+.modele-siatka a { display: block; border: 1px solid #d5dbe1; border-radius: 8px; overflow: hidden;
+  color: inherit; text-decoration: none; background: #fff; }
+.modele-siatka a:hover { border-color: #1d4f91; }
+.modele-siatka img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #eef0f2; }
+.modele-siatka span { display: block; padding: 6px 10px 0; font-weight: 600; }
+.modele-siatka small { display: block; padding: 0 10px 8px; color: #4a5866; }
+.modele-stopka { font-size: .8rem; color: #4a5866; margin-top: 2rem; }
+</style>
+<div class="modele-siatka">
+<a href="wariant-01.html"><img src="plakaty/wariant-01.jpg" alt="" loading="lazy"><span>Wariant 01</span><small>Stacja pogodowa · podstawowy</small></a>
+<a href="wariant-02.html"><img src="plakaty/wariant-02.jpg" alt="" loading="lazy"><span>Wariant 02</span><small>Automatyczne oświetlenie · podstawowy</small></a>
+<a href="wariant-03.html"><img src="plakaty/wariant-03.jpg" alt="" loading="lazy"><span>Wariant 03</span><small>Ochrona przeciwpożarowa · zaawansowany</small></a>
+<a href="wariant-04.html"><img src="plakaty/wariant-04.jpg" alt="" loading="lazy"><span>Wariant 04</span><small>Profil glebowy i nawadnianie · średni</small></a>
+<a href="wariant-05.html"><img src="plakaty/wariant-05.jpg" alt="" loading="lazy"><span>Wariant 05</span><small>Czujnik upadku i aktywności · średni</small></a>
+<a href="wariant-06.html"><img src="plakaty/wariant-06.jpg" alt="" loading="lazy"><span>Wariant 06</span><small>Stanowisko parkingowe · średni</small></a>
+<a href="wariant-07.html"><img src="plakaty/wariant-07.jpg" alt="" loading="lazy"><span>Wariant 07</span><small>Jakość powietrza i hałas · zaawansowany</small></a>
+<a href="wariant-08.html"><img src="plakaty/wariant-08.jpg" alt="" loading="lazy"><span>Wariant 08</span><small>Inteligentny kosz · średni</small></a>
+<a href="wariant-09.html"><img src="plakaty/wariant-09.jpg" alt="" loading="lazy"><span>Wariant 09</span><small>Ochrona pomieszczenia · średni</small></a>
+<a href="wariant-10.html"><img src="plakaty/wariant-10.jpg" alt="" loading="lazy"><span>Wariant 10</span><small>Zdalnie sterowany pojazd (teleoperacja) · średni</small></a>
+<a href="wariant-11.html"><img src="plakaty/wariant-11.jpg" alt="" loading="lazy"><span>Wariant 11</span><small>Monitor akumulatora · średni</small></a>
+<a href="wariant-12.html"><img src="plakaty/wariant-12.jpg" alt="" loading="lazy"><span>Wariant 12</span><small>Obieg grzewczy (ΔT zasilanie–powrót) · średni</small></a>
+<a href="wariant-13.html"><img src="plakaty/wariant-13.jpg" alt="" loading="lazy"><span>Wariant 13</span><small>Akwarium / akwaponika · podstawowy</small></a>
+<a href="wariant-14.html"><img src="plakaty/wariant-14.jpg" alt="" loading="lazy"><span>Wariant 14</span><small>Ul pszczeli · średni</small></a>
+<a href="wariant-15.html"><img src="plakaty/wariant-15.jpg" alt="" loading="lazy"><span>Wariant 15</span><small>Komora chłodnicza · średni</small></a>
+<a href="wariant-16.html"><img src="plakaty/wariant-16.jpg" alt="" loading="lazy"><span>Wariant 16</span><small>Monitor pracy maszyny · średni</small></a>
+<a href="wariant-17.html"><img src="plakaty/wariant-17.jpg" alt="" loading="lazy"><span>Wariant 17</span><small>Sortownia na taśmie · średni</small></a>
+<a href="wariant-18.html"><img src="plakaty/wariant-18.jpg" alt="" loading="lazy"><span>Wariant 18</span><small>Porównanie termometrów (metrologia) · podstawowy</small></a>
+</div>
+<p class="modele-stopka">Modele 3D: Marek Urbaniak, UPP · zbudowane w programie <a target="_blank" rel="noopener" href="https://foremkacad.pl">Foremka CAD</a> (foremkacad.pl) z pomocą <a target="_blank" rel="noopener" href="https://claude.com/product/claude-code">Claude Code (Anthropic)</a> · przeglądarka <a target="_blank" rel="noopener" href="https://github.com/google/model-viewer">model-viewer (Google, Apache-2.0)</a> · licencja <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/deed.pl">CC BY 4.0</a> · nazwy i oznaczenia producentów (Arduino, DFRobot i inni) należą do ich właścicieli; modele są przybliżeniem w rzeczywistych wymiarach. · <a target="_blank" rel="noopener" href="https://github.com/moondec/iot_lectures/blob/main/THIRD_PARTY_NOTICES.md">licencje składników</a></p>
+```

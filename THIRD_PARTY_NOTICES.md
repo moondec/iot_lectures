@@ -116,9 +116,24 @@ do `assets/img/` i uzupełnić ten plik — decyzja należy do autora kursu.
 | Składnik | Wersja | Licencja | Zastosowanie |
 |:---|:---|:---|:---|
 | [Bootstrap Icons](https://icons.getbootstrap.com/) | 1.13.1 | **MIT** (`assets/vendor/bootstrap-icons/LICENSE`) | ikony w nagłówkach slajdów; czcionka i arkusz stylów lokalnie, bez CDN |
+| [model-viewer](https://github.com/google/model-viewer) (Google), plik `model-viewer.min.js` | 4.4.0 | **Apache-2.0** (`assets/vendor/model-viewer/LICENSE`) | przeglądarka modeli 3D na stronach `modele/`; lokalnie, bez CDN |
+| [three.js](https://threejs.org/), wbudowany w `model-viewer.min.js` | r183 | **MIT** (`assets/vendor/model-viewer/LICENSE-three.txt`) | silnik WebGL przeglądarki modeli |
+| [Lit](https://lit.dev/), wbudowany w `model-viewer.min.js` | lit-html 3.3.3 | **BSD-3-Clause** (`assets/vendor/model-viewer/LICENSE-lit.txt`) | komponenty sieciowe przeglądarki modeli |
+| [gainmap-js](https://github.com/MONOGRID/gainmap-js), wbudowany w `model-viewer.min.js` | 3.x (`^3.1.0` w `package.json` model-viewer 4.4.0; pakiet nie zapisuje wersji) | **MIT** (`assets/vendor/model-viewer/LICENSE-gainmap-js.txt`) | odczyt map oświetlenia w przeglądarce modeli |
+| [meshoptimizer](https://github.com/zeux/meshoptimizer), plik `meshopt_decoder.js` (build UMD `meshopt_decoder.cjs`) | 1.3.0 | **MIT** (`assets/vendor/model-viewer/LICENSE-meshoptimizer.md`) | dekompresja modeli 3D (GLB po `gltfpack -cc`) |
 
 Plik `assets/vendor/mermaid-desc-shim.js` jest kodem tego projektu (CC BY 4.0);
 obchodzi błąd w skrypcie Quarto — opis w nagłówku pliku.
+
+## Modele 3D zestawów (`modele/`)
+
+Modele 18 zestawów projektowych (`modele/glb/`), strony przeglądarki (`modele/wariant-NN.html`)
+i ich plakaty (`modele/plakaty/`) są pracą własną: autor Marek Urbaniak, licencja **CC BY 4.0**.
+Zbudowano je w programie [Foremka CAD](https://foremkacad.pl), w rzeczywistych wymiarach
+z dokumentacji producentów; są przybliżeniem. Nazwy i oznaczenia producentów widoczne na modelach
+(Arduino, DFRobot i inni) należą do ich właścicieli i służą wyłącznie identyfikacji części.
+Modele zapisano w formacie glTF/GLB i skompresowano narzędziem
+[gltfpack](https://github.com/zeux/meshoptimizer) 1.3.0 (MIT; niedołączone).
 
 ## Oprogramowanie używane do budowania (niedołączone)
 

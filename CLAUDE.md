@@ -20,13 +20,14 @@ Wykłady (Quarto / reveal.js) do kursu prowadzonego w Moodle UPP
 | `assets/` | Motyw SCSS (`assets/theme/iot.scss`), ilustracje, skrypty JS |
 | `docs/` | Wynik `quarto render` — **śledzony w git**, to on jest publikowany |
 | `scripts/` | Testy (`test-structure.py`, `test-links.py`, `test-browser.py`), wykresy, obliczenia |
+| `modele/` | Modele 3D 18 zestawów: galeria `index.qmd`, strony `wariant-NN.html`, `glb/`, `plakaty/` — generuje je `foremka/www.py` w prywatnym repo wariantów; nie edytuj ręcznie |
 | `provenance/`, `review/` | Pochodzenie slajdów, raporty odbioru, wyniki testów JSON |
 | `wyklad_1..3.qmd`, `wyklad_intro_1..2.qmd` | **Poprzednie 5 wykładów** — zachowane, nie są renderowane |
 | `archiwum/` | Wyrenderowana poprzednia wersja strony (5 wykładów, `lectures_en`) |
 | `konspekt.qmd`, `lectures_en/` | Program kursu i wersja angielska — nie są renderowane |
 | `quiz/`, `moodle/`, `generuj_pytania*.py`, `quiz_iot.xml` | Banki pytań Moodle XML i ich generatory |
 
-`_quarto.yml` ma jawną listę `project.render` (tylko `index.qmd` i `slides/`).
+`_quarto.yml` ma jawną listę `project.render` (`index.qmd`, `slides/` i `modele/index.qmd`).
 Nowy plik do strony trzeba do niej dopisać. Stare `wyklad_*.qmd` nie zbudują się
 z obecną konfiguracją (motyw `../assets/...` jest względny wobec `slides/`).
 
@@ -45,6 +46,7 @@ z obecną konfiguracją (motyw `../assets/...` jest względny wobec `slides/`).
 - Po zmianie diagramu Mermaid uruchom `python3 scripts/mermaid-aspect.py docs/slides slides/*.qmd` i zbuduj ponownie: ustawia `fig-height` tak, by ramka SVG miała proporcje rysunku (bez pustych pasów). Wysokość ograniczają klasy `.kompakt` (380 px), `.sredni` (360 px), `.mermaid-wysoka` (640 px). Polskie litery w etykietach Mermaid czasem psują się (Windows-1250) — sprawdź wynik `grep -l 'Ä…' docs/slides/*.html`; encje `#261;` nie działają w eksporcie SVG.
 - Układ slajdów: `uv run --with playwright python scripts/test-layout.py docs OUT 0*.html` (sam uruchamia lokalny serwer; potrzebuje Chromium w QUARTO_CHROMIUM) zgłasza tekst wchodzący na stopkę/przyciski (z zapasem 8 px), wyjście poza krawędź lub kolumnę, przepełnione ramki oraz nakładające się etykiety Mermaid; zrzuty zgłoszonych slajdów trafiają do OUT. Wynik ma być TOTAL 0.
 - Liczby z rachunków dopisuj do `scripts/verify-calc.py`, a wykresy do `scripts/make-figures.py`.
+- Modele 3D: `scripts/test-models.py docs` i `scripts/model-shots.py` uruchamiaj na hoście WSL, nie w kontenerze `hermes` (jego Chromium nie tworzy kontekstu WebGL przy żadnych flagach; sprawdzone 12.12.2026). Pierwszy kontekst WebGL w WSL powstaje ponad minutę. W WSL `docker exec` zawsze zwraca kod 0 — wynik testu czytaj z wydruku. Procedura: `README.md`, sekcja „Modele 3D zestawów”.
 
 ## Ilustracje
 
