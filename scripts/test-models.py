@@ -204,7 +204,7 @@ def test_course_scroll(browser, name):
         host.set_content(course)
         frame = host.query_selector('iframe').content_frame()
         check(ok := loaded(frame), f'{name}: model loaded in a frame on a long course page')
-        frame.wait_for_timeout(1000)
+        frame.evaluate(SETTLE) if ok else None  # the camera may still glide to the distance fitted on load
         before = frame.evaluate(radius) if ok else None
         if ok and touch:
             swipe(host, 180, 400, dy=-250)
